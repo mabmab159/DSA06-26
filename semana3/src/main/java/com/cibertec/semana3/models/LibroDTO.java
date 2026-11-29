@@ -17,7 +17,6 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 public class LibroDTO {
-    @NotNull
     private Long id;
     @NotNull(message = "No debe ser nulo")
     @NotEmpty(message = "No debe estar vacio")
@@ -26,5 +25,4 @@ public class LibroDTO {
     private String nombre;
     private String autor;
     private String editorial;
-    private LocalDate fechaPublicacion;
 }

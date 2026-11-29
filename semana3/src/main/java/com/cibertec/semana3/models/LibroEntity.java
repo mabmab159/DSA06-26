@@ -17,5 +17,4 @@ public class LibroEntity {
     private String nombre;
     private String autor;
     private String editorial;
-    private LocalDate fechaPublicacion;
 }
