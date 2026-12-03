@@ -19,18 +19,18 @@ public class LibroController {
     private final LibroModelAssembler libroModelAssembler;
 
     @GetMapping("/all")
-    public ResponseEntity<List<LibroDTO>> getAllLibros(){
-        return ResponseEntity.ok(iLibroService.getAllLibros()) ;
+    public ResponseEntity<List<LibroDTO>> getAllLibros() {
+        return ResponseEntity.ok(iLibroService.getAllLibros());
     }
 
     @PostMapping
-    public ResponseEntity<LibroDTO> saveLibro(@Valid @RequestBody LibroDTO libroDTO){
+    public ResponseEntity<LibroDTO> saveLibro(@Valid @RequestBody LibroDTO libroDTO) {
         return ResponseEntity.status(201)
                 .body(iLibroService.saveLibro(libroDTO));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<EntityModel<LibroDTO>> getLibro(@PathVariable Long id){
+    public ResponseEntity<EntityModel<LibroDTO>> getLibro(@PathVariable Long id) {
         var response = iLibroService.getLibro(id);
         return ResponseEntity.ok(libroModelAssembler.toModel(response));
     }

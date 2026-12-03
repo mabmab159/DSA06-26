@@ -34,10 +34,10 @@ public class LibroService implements ILibroService {
 
     @Override
     public LibroDTO getLibro(Long id) {
-         Optional<LibroEntity> response = iLibroRepository.findById(id);
-         if(response.isPresent()){
-             return objectMapper.convertValue(response.get(), LibroDTO.class);
-         }
+        Optional<LibroEntity> response = iLibroRepository.findById(id);
+        if (response.isPresent()) {
+            return objectMapper.convertValue(response.get(), LibroDTO.class);
+        }
         throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No se encontro el libro");
     }
 }

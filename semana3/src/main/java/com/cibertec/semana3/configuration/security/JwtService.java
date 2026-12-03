@@ -15,22 +15,22 @@ public class JwtService {
     @Value("${security.jwt.secret}")
     private String secret;
 
-    private SecretKey getSigningKey(){
+    private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
     }
 
-    public String generateToken(UserDetails userDetails){
+    public String generateToken(UserDetails userDetails) {
         return Jwts.builder()
                 .subject(userDetails.getUsername())
                 .issuedAt(new Date())
                 .expiration(
-                        new Date(System.currentTimeMillis()+600_000)
+                        new Date(System.currentTimeMillis() + 600_000)
                 )
                 .signWith(getSigningKey())
                 .compact(); //Token $2sadjks7i7867qs1
     }
 
-    public String extractUsername(String token){
+    public String extractUsername(String token) {
         return Jwts.parser().verifyWith(getSigningKey())
                 .build()
                 .parseSignedClaims(token)
@@ -38,7 +38,7 @@ public class JwtService {
                 .getSubject();
     }
 
-    public boolean isTokenValid(String token, UserDetails userDetails){
+    public boolean isTokenValid(String token, UserDetails userDetails) {
         return extractUsername(token).equals(userDetails.getUsername());
     }
 }

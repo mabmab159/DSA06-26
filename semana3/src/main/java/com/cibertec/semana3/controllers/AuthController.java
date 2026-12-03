@@ -25,10 +25,10 @@ public class AuthController {
     private final JwtService jwtService;
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> login(@RequestBody LoginDTO loginDTO){
+    public ResponseEntity<AuthResponse> login(@RequestBody LoginDTO loginDTO) {
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(loginDTO.getUsername(), loginDTO.getPassword()
-        ));
+                ));
 
         //Verificar mi usuario authenticado
         UserDetails userDetails = (UserDetails) authentication.getPrincipal();
@@ -40,7 +40,7 @@ public class AuthController {
     }
 
     @PostMapping("/save")
-    public ResponseEntity<UsuarioDTO> save(@RequestBody UsuarioDTO usuarioDTO){
+    public ResponseEntity<UsuarioDTO> save(@RequestBody UsuarioDTO usuarioDTO) {
         return ResponseEntity.ok(customUserDetailsService.registrar(usuarioDTO));
     }
 }
