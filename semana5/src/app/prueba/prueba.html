@@ -1,0 +1,14 @@
+<p>prueba works!</p>
+@if(validador){
+  <p>El validador es verdadero</p>
+} @else {
+  <p>El validador es falso</p>
+}
+
+@for(nombre of listaNombres; track nombre){
+  <p>{{nombre}}</p>
+}
+
+<h1>Este es mi pokemon elegido</h1>
+<p>{{pokemonElegido.id}}</p>
+<p>{{pokemonElegido.name}}</p>
