@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/v1/libro")
 @RequiredArgsConstructor
@@ -24,7 +25,10 @@ public class LibroController {
     }
 
     @PostMapping
-    public ResponseEntity<LibroDTO> saveLibro(@Valid @RequestBody LibroDTO libroDTO) {
+    public ResponseEntity<LibroDTO> saveLibro(@Valid @RequestBody LibroDTO libroDTO,
+                                              @RequestHeader("token") String token
+    ) {
+        System.out.println("Imprimir el token: " + token);
         return ResponseEntity.status(201)
                 .body(iLibroService.saveLibro(libroDTO));
     }

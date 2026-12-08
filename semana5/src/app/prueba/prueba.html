@@ -1,14 +1,44 @@
 <p>prueba works!</p>
-@if(validador){
+@if (validador()) {
   <p>El validador es verdadero</p>
 } @else {
   <p>El validador es falso</p>
 }
 
-@for(nombre of listaNombres; track nombre){
-  <p>{{nombre}}</p>
+@for (nombre of listaNombres(); track nombre) {
+  <p>{{ nombre }}</p>
 }
 
 <h1>Este es mi pokemon elegido</h1>
-<p>{{pokemonElegido.id}}</p>
-<p>{{pokemonElegido.name}}</p>
+<p>{{ pokemonElegido()?.id }}</p>
+<p>{{ pokemonElegido()?.name }}</p>
+
+<input type="number" min="1" [(ngModel)]="idPokemon">
+<button (click)="consultaHttp(idPokemon())">Actualizar valor</button>
+
+<h1>Segmento del libro</h1>
+
+<div>
+  <label>Nombre</label>
+  <input [(ngModel)]="libroPorGuardar().nombre">
+</div>
+
+<div>
+  <label>Autor</label>
+  <input [(ngModel)]="libroPorGuardar().autor">
+</div>
+
+
+<div>
+  <label>Editorial</label>
+  <input [(ngModel)]="libroPorGuardar().editorial">
+</div>
+
+<button (click)="guardarLibro()" >Guardar Libro</button>
+
+<h1>Datos del libro guardado</h1>
+<ul>
+  <li>{{libroGuardado()?.nombre}}</li>
+  <li>{{libroGuardado()?.autor}}</li>
+  <li>{{libroGuardado()?.editorial}}</li>
+</ul>

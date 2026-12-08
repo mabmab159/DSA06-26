@@ -26,7 +26,7 @@ public class LibroModelAssembler implements RepresentationModelAssembler<LibroDT
                 linkTo(methodOn(LibroController.class).getLibro(libroDTO.getId()))
                         .withSelfRel(),
 
-                linkTo(methodOn(LibroController.class).saveLibro(libroDTO))
+                linkTo(methodOn(LibroController.class).saveLibro(libroDTO, "token"))
                         .withRel("guardar")
         );
 
